@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anaëlle, ma Valentine</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px 10px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 2em;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+#gif {
+    width: 80%;
+    max-width: 300px;
+    border-radius: 20px;
+    margin: 25px 0;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background-color: #adb5bd;
+    color: white;
+}
+
+.heart {
+    position: absolute; 
+    top: -30px;
+    font-size: 20px;
+    color: #ff4d6d;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Anaëlle aka DylanDouceur <br>Veux-tu être ma Valentine ??</h1>
+
+<img id="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="Chiot adorable">
+
+<div class="buttons">
+    <button id="yesBtn">Oui!! 🥰</button>
+    <button id="noBtn">Non!! 😢</button>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let gif = document.getElementById("gif");
+let question = document.getElementById("question");
+
+let yesSize = 18;
+let noSize = 18;
+
+noBtn.addEventListener("click", () => {
+    if (noSize > 6) {
+        noSize -= 2;
+        yesSize += 4;
+        noBtn.style.fontSize = noSize + "px";
+        yesBtn.style.fontSize = yesSize + "px";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    question.innerHTML = "YESSS!!1 😭💖<br>#youpi on se voit très bientôt (je suis dans ton armoire)";
+    gif.src = "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+    document.querySelector(".buttons").style.display = "none";
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 90 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
